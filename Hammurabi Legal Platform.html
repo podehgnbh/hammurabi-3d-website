@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حمورابي | المنصة القانونية الذكية لإدارة مكاتب المحاماة</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf8ee',
+                            100: '#f5efd6',
+                            200: '#ebdcb0',
+                            300: '#dfc37f',
+                            400: '#d1a753',
+                            500: '#b88b32',
+                            600: '#9a6f27',
+                            700: '#7c5423',
+                            800: '#674422',
+                            900: '#563820',
+                            950: '#311e10',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0b0c10;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f5efd6 0%, #d1a753 50%, #9a6f27 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border {
+            border-color: rgba(209, 167, 83, 0.3);
+        }
+        .gold-glow:hover {
+            box-shadow: 0 0 25px rgba(209, 167, 83, 0.25);
+        }
+        .glass-card {
+            background: rgba(18, 20, 28, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(209, 167, 83, 0.2);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0c10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b88b32;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1a753;
+        }
+    </style>
+</head>
+<body class="bg-[#0b0c10] text-gray-100 selection:bg-gold-500 selection:text-black">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-gold-800 via-gold-600 to-gold-800 text-black text-xs md:text-sm font-bold py-2 px-4 text-center tracking-wide shadow-md">
+        <i class="fa-solid fa-scale-balanced ml-2"></i> النظام الأحدث للمحامين في العراق | إدارة متكاملة ومساعد ذكي لقضاياك
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 glass-card border-b border-gold/20 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center shadow-lg shadow-gold-500/20">
+                    <i class="fa-solid fa-landmark text-black text-xl font-black"></i>
+                </div>
+                <div>
+                    <span class="text-xl md:text-2xl font-black tracking-wider gold-gradient-text">حـمـورابــي</span>
+                    <span class="block text-[10px] text-gold-400/80 tracking-widest uppercase">Hammurabi Legal Platform</span>
+                </div>
+            </div>
+            
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                <a href="#features" class="hover:text-gold-400 transition-colors">المميزات الرئيسية</a>
+                <a href="#ai-analyzer" class="hover:text-gold-400 transition-colors">الذكاء الاصطناعي</a>
+                <a href="#library" class="hover:text-gold-400 transition-colors">المكتبة القانونية</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors">طرق التواصل</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-bold px-5 py-2.5 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-headset"></i> تواصل مع الإدارة
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden text-gold-400 text-2xl focus:outline-none p-2">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Nav Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-card border-t border-gold/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#features" class="block py-2 text-gray-200 hover:text-gold-400 border-b border-gray-800">المميزات الرئيسية</a>
+            <a href="#ai-analyzer" class="block py-2 text-gray-200 hover:text-gold-400 border-b border-gray-800">الذكاء الاصطناعي</a>
+            <a href="#library" class="block py-2 text-gray-200 hover:text-gold-400 border-b border-gray-800">المكتبة القانونية</a>
+            <a href="#contact" class="block py-2 text-gray-200 hover:text-gold-400">طرق التواصل</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-20 pb-32 overflow-hidden">
+        <!-- Background decorative glows -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-600/10 rounded-full blur-[140px] pointer-events-none"></div>
+        <div class="absolute top-20 right-10 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-gold/30 text-gold-400 text-xs md:text-sm font-semibold mb-6 animate-pulse">
+                    <i class="fa-solid fa-shield-halved"></i> النظام التجاري الأول للمحامين في العراق
+                </div>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight mb-8">
+                    أرتقِ بمكتبك القانوني مع <br><span class="gold-gradient-text">نظام حمورابي الذكي</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-300 font-light leading-relaxed mb-10 max-w-3xl mx-auto">
+                    منصة إلكترونية احترافية صممت خصيصاً للمحامين والمكاتب القانونية في العراق لتنظيم ملفات الموكلين، تحليل القضايا بالذكاء الاصطناعي، إدارة المستندات، والوصول السريع لعقود وقوانين المتن العراقي.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-bold px-8 py-4 rounded-2xl shadow-xl shadow-gold-600/20 text-lg transition-all duration-300 transform hover:-translate-y-1">
+                        <i class="fa-solid fa-rocket"></i> احصل على نسختك الآن
+                    </a>
+                    <a href="#features" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 glass-card hover:bg-gold-500/10 text-gold-300 font-semibold px-8 py-4 rounded-2xl border border-gold/30 text-lg transition-all duration-300">
+                        <i class="fa-solid fa-circle-info"></i> استكشف الخدمات
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Mockup Preview Badge -->
+            <div class="mt-16 relative mx-auto max-w-5xl rounded-3xl glass-card p-4 md:p-8 border border-gold/30 shadow-2xl">
+                <div class="absolute -top-3 right-8 bg-gold-600 text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">لوحة تحكم احترافية</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-right">
+                    <div class="p-6 rounded-2xl bg-black/40 border border-gold/10">
+                        <div class="text-gold-400 text-2xl mb-3"><i class="fa-solid fa-folder-tree"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2">أرشيف فولدرات الموكلين</h3>
+                        <p class="text-sm text-gray-400">كل موكل يمتلك ملفاً إلكترونياً شاملاً لكل قضاياه، مستنداته، وصوره وسجلاته الصوتية.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-black/40 border border-gold/10">
+                        <div class="text-gold-400 text-2xl mb-3"><i class="fa-solid fa-brain"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2">التحليل القضائي بالذكاء الاصطناعي</h3>
+                        <p class="text-sm text-gray-400">قراءة تلقائية لوقائع الدعوى لتقديم تقدير للحكم البدائي ونقاط القوة والضعف بدقة.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-black/40 border border-gold/10">
+                        <div class="text-gold-400 text-2xl mb-3"><i class="fa-solid fa-file-contract"></i></div>
+                        <h3 class="text-lg font-bold text-white mb-2">العقود والمتن القانوني</h3>
+                        <p class="text-sm text-gray-400">مكتبة كاملة لعقود الاتعاب وعقود القانون العراقي والمتن التشريعي النافذ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Services & Features Section -->
+    <section id="features" class="py-24 relative bg-[#0e1017]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-xs md:text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">مميزات متطورة تليق بمكتبك</h2>
+                <h3 class="text-3xl md:text-5xl font-black text-white">كل ما يحتاجه المحامي الناجح في منصة واحدة</h3>
+                <div class="w-24 h-1 bg-gradient-to-r from-gold-400 to-gold-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">نظام فولدرات الموكلين الشامل</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        كل موكل ينشأ له ملف مستقل يضم صورته الشخصية، بياناته الكاملة، وقضاياه المتعددة، مع أقسام مخصصة لرفع مذكرات الدعاوى، القرارات القضائية، وعقود الاتعاب.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">أرشيف مرفقات متعدد الوسائط</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        حرية كاملة في رفع ملفات PDF، المستندات الرسمية، الصور، والتسجيلات الصوتية للجلسات أو أقوال الموكلين داخل فولدر الموكل بكل أمان وسهولة بالوصول إليها.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">مكتبة العقود القانونية العراقية</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        نماذج عقود احترافية جاهزة وقابلة للطباعة والتعديل تشمل عقود الاتعاب، عقود البيع والإيجار، الأحوال الشخصية، وصيغ العقود وفقاً للقانون العراقي.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">متن القانون العراقي الرقمي</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        مرجع سريع وشامل لأهم نصوص القوانين والتشريعات العراقية النافذة ليسهل على المحامي البحث والاستناد إلى النصوص القانونية أثناء صياغة اللوائح.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-shield-keyhole"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">لوحة إدارة حسابات المحامين (Admin)</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        نظام إدارة مركزي يتيح توليد روابط وحسابات خاصة للمحامين مع يوزر وباسورد ورابط مخصص لكل محامي، مع إمكانية تفعيل أو تعطيل الحسابات بضغطة زر.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">واجهة عصرية فائقة السرعة</h4>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        تصميم عصري بخلفيات داكنة ولمسات ذهبية فاخرة، متوافق كلياً مع الأجهزة الذكية والكمبيوتر لضمان تجربة مستخدم مريحة واحترافية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Analyzer Spotlight Section -->
+    <section id="ai-analyzer" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-[#0b0c10] via-gold-950/20 to-[#0b0c10] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold-500/10 border border-gold/30 text-gold-400 text-xs font-bold mb-4">
+                        <i class="fa-solid fa-microchip"></i> تقنية الذكاء الاصطناعي القانوني
+                    </div>
+                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight">
+                        تحليل القضية بالذكاء الاصطناعي بنقرة واحدة
+                    </h3>
+                    <p class="text-gray-300 text-base md:text-lg font-light leading-relaxed mb-8">
+                        داخل فولدر كل موكل، وعند فتح تفاصيل الدعوى، خصصنا زر <strong>"تحليل الذكاء الاصطناعي"</strong>. يقوم النظام بقراءة كافة وقائع الدعوى والمستندات المرفوعة ليقدم للمحامي تحليلاً متكاملاً يشمل:
+                    </p>
+                    <ul class="space-y-4 mb-8 text-gray-200">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
+                            <span>توقع الحكم البدائي والتكييف القانوني الصحيح للدعوى.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
+                            <span>تحديد نقاط القوة والضعف في موقف الموكل القانوني.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
+                            <span>اقتراح النصوص القانونية والأدلة المطلوبة لتعزيز موقف الدفاع.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- AI Card Visual Simulation -->
+                <div class="glass-card p-6 md:p-8 rounded-3xl border border-gold/30 shadow-2xl relative">
+                    <div class="absolute -top-3 left-8 bg-gradient-to-r from-gold-500 to-gold-600 text-black text-xs font-black px-3 py-1 rounded-full uppercase">نموذج حي للتحليل الذكي</div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-gray-800 pb-4">
+                            <span class="text-sm text-gray-400">القضية رقم: 402/ب/2026</span>
+                            <span class="px-3 py-1 bg-gold-500/20 text-gold-400 text-xs rounded-full font-bold">تم التحليل بنجاح</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-black/60 border border-gold/10">
+                            <h5 class="text-gold-400 font-bold mb-1 text-sm"><i class="fa-solid fa-gavel ml-1"></i> التكييف القانوني المقترح:</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">دعوى مطالبة مالية استناداً لنص المادة (327) من القانون المدني العراقي مع إثبات السند العرفي.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-black/60 border border-gold/10">
+                            <h5 class="text-gold-400 font-bold mb-1 text-sm"><i class="fa-solid fa-scale-balanced ml-1"></i> الحكم البدائي المتوقع:</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">إلزام المدعى عليه بالموارد استناداً لثبوتية الدين وعدم طعن المدعى عليه بصحة الإقرار.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-black/60 border border-gold/10">
+                            <h5 class="text-gold-400 font-bold mb-1 text-sm"><i class="fa-solid fa-lightbulb ml-1"></i> نصيحة قانونية:</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">طلب حجز احتياطي على أموال المدعى عليه لضمان التنفيذ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Library Overview Section -->
+    <section id="library" class="py-24 bg-[#0e1017]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-xs md:text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">مكتبة متكاملة</h2>
+            <h3 class="text-3xl md:text-5xl font-black text-white mb-6">عقود جاهزة ونصوص قانونية بمتناول يدك</h3>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-base">
+                وفر وقتك في صياغة العقود واستشر نصوص القانون العراقي فوراً من داخل المنصة لتوفير أقصى درجات الكفاءة المهنية.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-right">
+                <div class="glass-card p-8 rounded-3xl border border-gold/20">
+                    <div class="text-gold-400 text-3xl mb-4"><i class="fa-solid fa-file-pen"></i></div>
+                    <h4 class="text-xl font-bold text-white mb-3">قسم العقود القانونية الشاملة</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        يحتوي على عقود الاتعاب القانونية، عقود الزواج، عقود البيع والشراء، وكافة العقود والاتفاقيات المعتمدة في القانون العراقي والمصاغة بعناية قانونية فائقة.
+                    </p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border border-gold/20">
+                    <div class="text-gold-400 text-3xl mb-4"><i class="fa-solid fa-book"></i></div>
+                    <h4 class="text-xl font-bold text-white mb-3">متن القانون العراقي</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        مكتبة مرجعية رقمية تضم القوانين العراقية الأساسية والمحدثة لتكون مرجعك الدائم أثناء إعداد المذكرات واللوائح القانونية أمام المحاكم.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Social Channels Section -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-[#0b0c10] to-[#0b0c10] pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs md:text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">تواصل معنا</h2>
+                <h3 class="text-3xl md:text-5xl font-black text-white mb-4">احصل على النظام الآن أو استفسر عن الخدمات</h3>
+                <p class="text-gray-400 text-base">نحن هنا للإجابة عن كافة استفساراتكم وتزويدكم بنسختكم الخاصة من نظام حمورابي.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Instagram -->
+                <a href="https://instagram.com/law_hamorape" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">إنستغرام</h4>
+                    <span class="text-sm text-gold-400 font-medium">law_hamorape</span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/np6_o" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-500 flex items-center justify-center text-white text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">تلجرام</h4>
+                    <span class="text-sm text-gold-400 font-medium">np6_o</span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/9647810822068" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-green-600 flex items-center justify-center text-white text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">واتساب</h4>
+                    <span class="text-sm text-gold-400 font-medium" dir="ltr">07810822068</span>
+                </a>
+
+                <!-- Call -->
+                <a href="tel:07905861017" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gold-600 flex items-center justify-center text-black text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-white mb-1">اتصال مباشر</h4>
+                    <span class="text-sm text-gold-400 font-medium" dir="ltr">07905861017</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-gold/20 py-12 text-center text-sm text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex items-center justify-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center text-black font-bold">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <span class="text-lg font-black tracking-wider gold-gradient-text">نظام حمورابي القانوني</span>
+            </div>
+            <p class="text-gray-400 font-medium">
+                جميع الحقوق محفوظه لدى عبدالله مصطفى &copy; 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script for Mobile Menu Toggle -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    mobileMenu.classList.add('hidden');
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
