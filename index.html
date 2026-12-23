@@ -1,431 +1,828 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام حمورابي | المنصة القانونية الذكية لإدارة مكاتب المحاماة</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        gold: {
-                            50: '#fbf8ee',
-                            100: '#f5efd6',
-                            200: '#ebdcb0',
-                            300: '#dfc37f',
-                            400: '#d1a753',
-                            500: '#b88b32',
-                            600: '#9a6f27',
-                            700: '#7c5423',
-                            800: '#674422',
-                            900: '#563820',
-                            950: '#311e10',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Tajawal', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Google Fonts: Tajawal -->
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background-color: #0b0c10;
-            color: #e2e8f0;
-            overflow-x: hidden;
-        }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #f5efd6 0%, #d1a753 50%, #9a6f27 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .gold-border {
-            border-color: rgba(209, 167, 83, 0.3);
-        }
-        .gold-glow:hover {
-            box-shadow: 0 0 25px rgba(209, 167, 83, 0.25);
-        }
-        .glass-card {
-            background: rgba(18, 20, 28, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(209, 167, 83, 0.2);
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0c10;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #b88b32;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #d1a753;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حمورابي | النظام القانوني الذكي لإدارة مكاتب المحاماة</title>
+  <meta name="description" content="نظام حمورابي: المنصة القانونية الذكية للمحامين والمكاتب القانونية في العراق لتنظيم ملفات الموكلين، التحليل القضائي بالذكاء الاصطناعي، مكتبة العقود، ومتن القانون العراقي.">
+  <meta name="theme-color" content="#1a060b">
+  <meta property="og:title" content="حمورابي | النظام القانوني الذكي">
+  <meta property="og:description" content="إدارة ذكية لمكاتب المحاماة، تنظيم القضايا والملفات، الذكاء الاصطناعي للقانون، ومكتبة العقود والتشريعات العراقية.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/hero-relief.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-[#0b0c10] text-gray-100 selection:bg-gold-500 selection:text-black">
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Top Announcement Bar -->
-    <div class="bg-gradient-to-r from-gold-800 via-gold-600 to-gold-800 text-black text-xs md:text-sm font-bold py-2 px-4 text-center tracking-wide shadow-md">
-        <i class="fa-solid fa-scale-balanced ml-2"></i> النظام الأحدث للمحامين في العراق | إدارة متكاملة ومساعد ذكي لقضاياك
+  <!-- =====================================================================
+       Top Floating Pill Navigation
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-link" aria-label="حمورابي - الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M7 21h10"/>
+            <path d="M4 7h16"/>
+            <path d="m6 7-3 7h6l-3-7Z"/>
+            <path d="m18 7-3 7h6l-3-7Z"/>
+            <path d="M3 14a3 2.2 0 0 0 6 0"/>
+            <path d="M15 14a3 2.2 0 0 0 6 0"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">حمورابي</span>
+          <span class="brand-sub">النظام القانوني الذكي</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <a href="#home" class="is-active">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#ai-analyzer">الذكاء الاصطناعي</a>
+        <a href="#library">المكتبة القانونية</a>
+        <a href="#admin">الإدارة</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm header-cta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          تواصل مع الإدارة
+        </a>
+        <a href="#contact" class="icon-circle-btn" aria-label="التواصل السريع عبر واتساب" title="تواصل معنا" id="headerQuickContact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+          </svg>
+        </a>
+      </div>
     </div>
+  </header>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 glass-card border-b border-gold/20 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center shadow-lg shadow-gold-500/20">
-                    <i class="fa-solid fa-landmark text-black text-xl font-black"></i>
-                </div>
-                <div>
-                    <span class="text-xl md:text-2xl font-black tracking-wider gold-gradient-text">حـمـورابــي</span>
-                    <span class="block text-[10px] text-gold-400/80 tracking-widest uppercase">Hammurabi Legal Platform</span>
-                </div>
-            </div>
-            
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-                <a href="#features" class="hover:text-gold-400 transition-colors">المميزات الرئيسية</a>
-                <a href="#ai-analyzer" class="hover:text-gold-400 transition-colors">الذكاء الاصطناعي</a>
-                <a href="#library" class="hover:text-gold-400 transition-colors">المكتبة القانونية</a>
-                <a href="#contact" class="hover:text-gold-400 transition-colors">طرق التواصل</a>
-            </nav>
+  <main>
+    <!-- ===================================================================
+         Hero Section: Relief Art + Interactive 3D Scales + 3D App Showcase
+         =================================================================== -->
+    <section id="home" class="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img src="assets/hero-relief.jpg" alt="" fetchpriority="high" decoding="async">
+      </div>
 
-            <div class="flex items-center gap-4">
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-bold px-5 py-2.5 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-headset"></i> تواصل مع الإدارة
-                </a>
-                <button id="mobileMenuBtn" class="md:hidden text-gold-400 text-2xl focus:outline-none p-2">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- Mobile Nav Menu -->
-        <div id="mobileMenu" class="hidden md:hidden glass-card border-t border-gold/20 px-4 pt-2 pb-6 space-y-3">
-            <a href="#features" class="block py-2 text-gray-200 hover:text-gold-400 border-b border-gray-800">المميزات الرئيسية</a>
-            <a href="#ai-analyzer" class="block py-2 text-gray-200 hover:text-gold-400 border-b border-gray-800">الذكاء الاصطناعي</a>
-            <a href="#library" class="block py-2 text-gray-200 hover:text-gold-400 border-b border-gray-800">المكتبة القانونية</a>
-            <a href="#contact" class="block py-2 text-gray-200 hover:text-gold-400">طرق التواصل</a>
-        </div>
-    </header>
+      <div class="hero-canvas-wrap" aria-hidden="true">
+        <canvas id="hero3dCanvas"></canvas>
+      </div>
 
-    <!-- Hero Section -->
-    <section class="relative pt-20 pb-32 overflow-hidden">
-        <!-- Background decorative glows -->
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold-600/10 rounded-full blur-[140px] pointer-events-none"></div>
-        <div class="absolute top-20 right-10 w-72 h-72 bg-amber-500/10 rounded-full blur-[100px] pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-4xl mx-auto">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-gold/30 text-gold-400 text-xs md:text-sm font-semibold mb-6 animate-pulse">
-                    <i class="fa-solid fa-shield-halved"></i> النظام التجاري الأول للمحامين في العراق
-                </div>
-                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-tight mb-8">
-                    أرتقِ بمكتبك القانوني مع <br><span class="gold-gradient-text">نظام حمورابي الذكي</span>
-                </h1>
-                <p class="text-lg sm:text-xl text-gray-300 font-light leading-relaxed mb-10 max-w-3xl mx-auto">
-                    منصة إلكترونية احترافية صممت خصيصاً للمحامين والمكاتب القانونية في العراق لتنظيم ملفات الموكلين، تحليل القضايا بالذكاء الاصطناعي، إدارة المستندات، والوصول السريع لعقود وقوانين المتن العراقي.
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-black font-bold px-8 py-4 rounded-2xl shadow-xl shadow-gold-600/20 text-lg transition-all duration-300 transform hover:-translate-y-1">
-                        <i class="fa-solid fa-rocket"></i> احصل على نسختك الآن
-                    </a>
-                    <a href="#features" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 glass-card hover:bg-gold-500/10 text-gold-300 font-semibold px-8 py-4 rounded-2xl border border-gold/30 text-lg transition-all duration-300">
-                        <i class="fa-solid fa-circle-info"></i> استكشف الخدمات
-                    </a>
-                </div>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-emblem-lockup">
+              <div class="hero-scales-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18"/>
+                  <path d="M7 21h10"/>
+                  <path d="M4 7h16"/>
+                  <path d="m6 7-3 7h6l-3-7Z"/>
+                  <path d="m18 7-3 7h6l-3-7Z"/>
+                  <path d="M3 14a3 2.2 0 0 0 6 0"/>
+                  <path d="M15 14a3 2.2 0 0 0 6 0"/>
+                </svg>
+              </div>
+              <div class="hero-wordmark">
+                <span style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 900; line-height: 1.15; color: var(--accent-ivory);">حمورابي</span>
+                <span class="hero-wordmark-sub">النظام القانوني الذكي للمحامين في العراق</span>
+              </div>
             </div>
 
-            <!-- Hero Mockup Preview Badge -->
-            <div class="mt-16 relative mx-auto max-w-5xl rounded-3xl glass-card p-4 md:p-8 border border-gold/30 shadow-2xl">
-                <div class="absolute -top-3 right-8 bg-gold-600 text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">لوحة تحكم احترافية</div>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-right">
-                    <div class="p-6 rounded-2xl bg-black/40 border border-gold/10">
-                        <div class="text-gold-400 text-2xl mb-3"><i class="fa-solid fa-folder-tree"></i></div>
-                        <h3 class="text-lg font-bold text-white mb-2">أرشيف فولدرات الموكلين</h3>
-                        <p class="text-sm text-gray-400">كل موكل يمتلك ملفاً إلكترونياً شاملاً لكل قضاياه، مستنداته، وصوره وسجلاته الصوتية.</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-black/40 border border-gold/10">
-                        <div class="text-gold-400 text-2xl mb-3"><i class="fa-solid fa-brain"></i></div>
-                        <h3 class="text-lg font-bold text-white mb-2">التحليل القضائي بالذكاء الاصطناعي</h3>
-                        <p class="text-sm text-gray-400">قراءة تلقائية لوقائع الدعوى لتقديم تقدير للحكم البدائي ونقاط القوة والضعف بدقة.</p>
-                    </div>
-                    <div class="p-6 rounded-2xl bg-black/40 border border-gold/10">
-                        <div class="text-gold-400 text-2xl mb-3"><i class="fa-solid fa-file-contract"></i></div>
-                        <h3 class="text-lg font-bold text-white mb-2">العقود والمتن القانوني</h3>
-                        <p class="text-sm text-gray-400">مكتبة كاملة لعقود الاتعاب وعقود القانون العراقي والمتن التشريعي النافذ.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            <h1 class="hero-title">
+              ارتقِ بمكتبك القانوني بهيبة حمورابي وذكاء المستقبل
+            </h1>
 
-    <!-- Core Services & Features Section -->
-    <section id="features" class="py-24 relative bg-[#0e1017]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-20">
-                <h2 class="text-xs md:text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">مميزات متطورة تليق بمكتبك</h2>
-                <h3 class="text-3xl md:text-5xl font-black text-white">كل ما يحتاجه المحامي الناجح في منصة واحدة</h3>
-                <div class="w-24 h-1 bg-gradient-to-r from-gold-400 to-gold-600 mx-auto mt-4 rounded-full"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Feature 1 -->
-                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-folder-open"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-3">نظام فولدرات الموكلين الشامل</h4>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        كل موكل ينشأ له ملف مستقل يضم صورته الشخصية، بياناته الكاملة، وقضاياه المتعددة، مع أقسام مخصصة لرفع مذكرات الدعاوى، القرارات القضائية، وعقود الاتعاب.
-                    </p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-file-pdf"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-3">أرشيف مرفقات متعدد الوسائط</h4>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        حرية كاملة في رفع ملفات PDF، المستندات الرسمية، الصور، والتسجيلات الصوتية للجلسات أو أقوال الموكلين داخل فولدر الموكل بكل أمان وسهولة بالوصول إليها.
-                    </p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-file-lines"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-3">مكتبة العقود القانونية العراقية</h4>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        نماذج عقود احترافية جاهزة وقابلة للطباعة والتعديل تشمل عقود الاتعاب، عقود البيع والإيجار، الأحوال الشخصية، وصيغ العقود وفقاً للقانون العراقي.
-                    </p>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-book-bookmark"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-3">متن القانون العراقي الرقمي</h4>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        مرجع سريع وشامل لأهم نصوص القوانين والتشريعات العراقية النافذة ليسهل على المحامي البحث والاستناد إلى النصوص القانونية أثناء صياغة اللوائح.
-                    </p>
-                </div>
-
-                <!-- Feature 5 -->
-                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-shield-keyhole"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-3">لوحة إدارة حسابات المحامين (Admin)</h4>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        نظام إدارة مركزي يتيح توليد روابط وحسابات خاصة للمحامين مع يوزر وباسورد ورابط مخصص لكل محامي، مع إمكانية تفعيل أو تعطيل الحسابات بضغطة زر.
-                    </p>
-                </div>
-
-                <!-- Feature 6 -->
-                <div class="glass-card p-8 rounded-3xl border border-gold/20 hover:border-gold/50 transition-all duration-300 group">
-                    <div class="w-14 h-14 rounded-2xl bg-gold-500/10 border border-gold/30 flex items-center justify-center text-gold-400 text-2xl mb-6 group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <h4 class="text-xl font-bold text-white mb-3">واجهة عصرية فائقة السرعة</h4>
-                    <p class="text-gray-400 leading-relaxed text-sm">
-                        تصميم عصري بخلفيات داكنة ولمسات ذهبية فاخرة، متوافق كلياً مع الأجهزة الذكية والكمبيوتر لضمان تجربة مستخدم مريحة واحترافية.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- AI Analyzer Spotlight Section -->
-    <section id="ai-analyzer" class="py-24 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#0b0c10] via-gold-950/20 to-[#0b0c10] pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold-500/10 border border-gold/30 text-gold-400 text-xs font-bold mb-4">
-                        <i class="fa-solid fa-microchip"></i> تقنية الذكاء الاصطناعي القانوني
-                    </div>
-                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight">
-                        تحليل القضية بالذكاء الاصطناعي بنقرة واحدة
-                    </h3>
-                    <p class="text-gray-300 text-base md:text-lg font-light leading-relaxed mb-8">
-                        داخل فولدر كل موكل، وعند فتح تفاصيل الدعوى، خصصنا زر <strong>"تحليل الذكاء الاصطناعي"</strong>. يقوم النظام بقراءة كافة وقائع الدعوى والمستندات المرفوعة ليقدم للمحامي تحليلاً متكاملاً يشمل:
-                    </p>
-                    <ul class="space-y-4 mb-8 text-gray-200">
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
-                            <span>توقع الحكم البدائي والتكييف القانوني الصحيح للدعوى.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
-                            <span>تحديد نقاط القوة والضعف في موقف الموكل القانوني.</span>
-                        </li>
-                        <li class="flex items-start gap-3">
-                            <i class="fa-solid fa-circle-check text-gold-400 mt-1"></i>
-                            <span>اقتراح النصوص القانونية والأدلة المطلوبة لتعزيز موقف الدفاع.</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- AI Card Visual Simulation -->
-                <div class="glass-card p-6 md:p-8 rounded-3xl border border-gold/30 shadow-2xl relative">
-                    <div class="absolute -top-3 left-8 bg-gradient-to-r from-gold-500 to-gold-600 text-black text-xs font-black px-3 py-1 rounded-full uppercase">نموذج حي للتحليل الذكي</div>
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between border-b border-gray-800 pb-4">
-                            <span class="text-sm text-gray-400">القضية رقم: 402/ب/2026</span>
-                            <span class="px-3 py-1 bg-gold-500/20 text-gold-400 text-xs rounded-full font-bold">تم التحليل بنجاح</span>
-                        </div>
-                        <div class="p-4 rounded-xl bg-black/60 border border-gold/10">
-                            <h5 class="text-gold-400 font-bold mb-1 text-sm"><i class="fa-solid fa-gavel ml-1"></i> التكييف القانوني المقترح:</h5>
-                            <p class="text-xs text-gray-300 leading-relaxed">دعوى مطالبة مالية استناداً لنص المادة (327) من القانون المدني العراقي مع إثبات السند العرفي.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-black/60 border border-gold/10">
-                            <h5 class="text-gold-400 font-bold mb-1 text-sm"><i class="fa-solid fa-scale-balanced ml-1"></i> الحكم البدائي المتوقع:</h5>
-                            <p class="text-xs text-gray-300 leading-relaxed">إلزام المدعى عليه بالموارد استناداً لثبوتية الدين وعدم طعن المدعى عليه بصحة الإقرار.</p>
-                        </div>
-                        <div class="p-4 rounded-xl bg-black/60 border border-gold/10">
-                            <h5 class="text-gold-400 font-bold mb-1 text-sm"><i class="fa-solid fa-lightbulb ml-1"></i> نصيحة قانونية:</h5>
-                            <p class="text-xs text-gray-300 leading-relaxed">طلب حجز احتياطي على أموال المدعى عليه لضمان التنفيذ.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Library Overview Section -->
-    <section id="library" class="py-24 bg-[#0e1017]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-xs md:text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">مكتبة متكاملة</h2>
-            <h3 class="text-3xl md:text-5xl font-black text-white mb-6">عقود جاهزة ونصوص قانونية بمتناول يدك</h3>
-            <p class="text-gray-400 max-w-2xl mx-auto mb-16 text-base">
-                وفر وقتك في صياغة العقود واستشر نصوص القانون العراقي فوراً من داخل المنصة لتوفير أقصى درجات الكفاءة المهنية.
+            <p class="hero-desc">
+              منصة إلكترونية احترافية صُممت خصيصاً للمحامين والمكاتب القانونية في العراق لتنظيم ملفات الموكلين، تحليل القضايا بالذكاء الاصطناعي، إدارة المستندات والتسجيلات، والوصول السريع لعقود ومتن القانون العراقي.
             </p>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-right">
-                <div class="glass-card p-8 rounded-3xl border border-gold/20">
-                    <div class="text-gold-400 text-3xl mb-4"><i class="fa-solid fa-file-pen"></i></div>
-                    <h4 class="text-xl font-bold text-white mb-3">قسم العقود القانونية الشاملة</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        يحتوي على عقود الاتعاب القانونية، عقود الزواج، عقود البيع والشراء، وكافة العقود والاتفاقيات المعتمدة في القانون العراقي والمصاغة بعناية قانونية فائقة.
-                    </p>
-                </div>
-                <div class="glass-card p-8 rounded-3xl border border-gold/20">
-                    <div class="text-gold-400 text-3xl mb-4"><i class="fa-solid fa-book"></i></div>
-                    <h4 class="text-xl font-bold text-white mb-3">متن القانون العراقي</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">
-                        مكتبة مرجعية رقمية تضم القوانين العراقية الأساسية والمحدثة لتكون مرجعك الدائم أثناء إعداد المذكرات واللوائح القانونية أمام المحاكم.
-                    </p>
-                </div>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-ivory">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/>
+                  <path d="m12 19-7-7 7-7"/>
+                </svg>
+                احصل على نسختك الآن
+              </a>
+              <a href="#services" class="btn btn-glass">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="7" height="7" x="3" y="3" rx="1"/>
+                  <rect width="7" height="7" x="14" y="3" rx="1"/>
+                  <rect width="7" height="7" x="14" y="14" rx="1"/>
+                  <rect width="7" height="7" x="3" y="14" rx="1"/>
+                </svg>
+                استكشف جميع الخدمات
+              </a>
             </div>
+
+            <div class="hero-trust-row">
+              <div class="trust-item">
+                <span class="trust-value">8+</span>
+                <span class="trust-label">أقسام وخدمات متكاملة</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-value">تحليل ذكي</span>
+                <span class="trust-label">بنقرة واحدة لكل دعوى</span>
+              </div>
+              <div class="trust-item">
+                <span class="trust-value">القانون العراقي</span>
+                <span class="trust-label">عقود ونصوص تشريعية جاهزة</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Phone Replica (Exact Visual Identity) -->
+          <div class="hero-device-stage">
+            <div class="phone-3d-shell" id="phone3d">
+              <div class="glare" aria-hidden="true"></div>
+
+              <div class="phone-screen" aria-label="معاينة تفاعلية لتطبيق حمورابي">
+                <img src="assets/app-bg.jpg" alt="" class="phone-bg-img" decoding="async">
+
+                <div class="phone-top-bar">
+                  <button type="button" class="phone-chip-btn" id="phoneBellBtn" aria-label="عرض إشعار تجريبي">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                      <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                    </svg>
+                  </button>
+                  <a href="#services" class="phone-chip-btn" aria-label="الانتقال للخدمات">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                  </a>
+                </div>
+
+                <div class="phone-brand-center">
+                  <svg class="phone-scales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v18"/>
+                    <path d="M7 21h10"/>
+                    <path d="M4 7h16"/>
+                    <path d="m6 7-3 7h6l-3-7Z"/>
+                    <path d="m18 7-3 7h6l-3-7Z"/>
+                    <path d="M3 14a3 2.2 0 0 0 6 0"/>
+                    <path d="M15 14a3 2.2 0 0 0 6 0"/>
+                  </svg>
+                  <p class="phone-wordmark-text">حمورابي</p>
+                  <p class="phone-subtitle">النظام القانوني الذكي</p>
+                  <p class="phone-greeting">مرحباً أستاذ</p>
+                </div>
+
+                <label class="phone-search">
+                  <span class="sr-only">ابحث داخل معاينة الخدمات</span>
+                  <input type="search" id="phoneSearchInput" placeholder="ابحث عن قضية أو خدمة...">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                  </svg>
+                </label>
+
+                <div class="phone-tiles">
+                  <button type="button" class="phone-tile" data-service-id="clients">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+                    </svg>
+                    <strong>ملفاتي</strong>
+                    <span>إدارة ملفات الموكلين</span>
+                  </button>
+
+                  <button type="button" class="phone-tile" data-service-id="contracts">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <path d="M14 2v6h6"/>
+                      <path d="M10 13h4"/>
+                      <path d="M10 17h4"/>
+                    </svg>
+                    <strong>نماذج العقود</strong>
+                    <span>نماذج قانونية جاهزة</span>
+                  </button>
+
+                  <button type="button" class="phone-tile" data-service-id="cases">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="14" x="2" y="7" rx="2"/>
+                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                    </svg>
+                    <strong>قضاياي</strong>
+                    <span>متابعة ملفات القضايا</span>
+                  </button>
+
+                  <button type="button" class="phone-tile" data-service-id="ai">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                    </svg>
+                    <strong>مساعدي الذكي</strong>
+                    <span>مساندك القانوني</span>
+                  </button>
+
+                  <button type="button" class="phone-tile" data-service-id="search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 3v18"/>
+                      <path d="M5 8h14"/>
+                      <path d="m7 8-3 6h6l-3-6Z"/>
+                      <path d="m17 8-3 6h6l-3-6Z"/>
+                    </svg>
+                    <strong>البحث الذكي</strong>
+                    <span>بحث متقدم في ملفاتك</span>
+                  </button>
+
+                  <button type="button" class="phone-tile" data-service-id="laws">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 21h18"/>
+                      <path d="M5 21V10"/>
+                      <path d="M9 21V10"/>
+                      <path d="M15 21V10"/>
+                      <path d="M19 21V10"/>
+                      <path d="M2 10 12 3l10 7"/>
+                    </svg>
+                    <strong>التشريعات العراقية</strong>
+                    <span>القوانين والأنظمة</span>
+                  </button>
+                </div>
+
+                <div class="phone-dock">
+                  <button type="button" class="phone-dock-btn is-active" data-phone-tab="home">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                    </svg>
+                    الرئيسية
+                  </button>
+                  <button type="button" class="phone-dock-btn" data-phone-tab="stats">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3 3v18h18"/>
+                      <path d="M18 17V9"/>
+                      <path d="M13 17V5"/>
+                      <path d="M8 17v-3"/>
+                    </svg>
+                    الإحصائيات
+                  </button>
+                  <button type="button" class="phone-dock-btn" data-phone-tab="settings">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="3"/>
+                      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    الإعدادات
+                  </button>
+                  <button type="button" class="phone-dock-btn" data-phone-tab="more">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="7" height="7" x="3" y="3" rx="1"/>
+                      <rect width="7" height="7" x="14" y="3" rx="1"/>
+                      <rect width="7" height="7" x="14" y="14" rx="1"/>
+                      <rect width="7" height="7" x="3" y="14" rx="1"/>
+                    </svg>
+                    المزيد
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="phone-caption">اضغط على أي خدمة داخل الهاتف لاستعراض تفاصيلها أو جرّب البحث المباشر</p>
+            <button type="button" id="motionToggleBtn" class="motion-toggle" aria-label="إيقاف أو تشغيل الحركة ثلاثية الأبعاد">
+              <svg data-icon-pause viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"/>
+                <rect x="14" y="4" width="4" height="16" rx="1"/>
+              </svg>
+              <svg data-icon-play viewBox="0 0 24 24" fill="currentColor" hidden aria-hidden="true">
+                <polygon points="6,4 20,12 6,20"/>
+              </svg>
+              <span data-motion-label>إيقاف الحركة</span>
+            </button>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Contact & Social Channels Section -->
-    <section id="contact" class="py-24 relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-[#0b0c10] to-[#0b0c10] pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-xs md:text-sm font-bold uppercase tracking-widest text-gold-400 mb-3">تواصل معنا</h2>
-                <h3 class="text-3xl md:text-5xl font-black text-white mb-4">احصل على النظام الآن أو استفسر عن الخدمات</h3>
-                <p class="text-gray-400 text-base">نحن هنا للإجابة عن كافة استفساراتكم وتزويدكم بنسختكم الخاصة من نظام حمورابي.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Instagram -->
-                <a href="https://instagram.com/law_hamorape" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 flex items-center justify-center text-white text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fa-brands fa-instagram"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-1">إنستغرام</h4>
-                    <span class="text-sm text-gold-400 font-medium">law_hamorape</span>
-                </a>
-
-                <!-- Telegram -->
-                <a href="https://t.me/np6_o" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-500 flex items-center justify-center text-white text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fa-brands fa-telegram"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-1">تلجرام</h4>
-                    <span class="text-sm text-gold-400 font-medium">np6_o</span>
-                </a>
-
-                <!-- WhatsApp -->
-                <a href="https://wa.me/9647810822068" target="_blank" rel="noopener noreferrer" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-green-600 flex items-center justify-center text-white text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-1">واتساب</h4>
-                    <span class="text-sm text-gold-400 font-medium" dir="ltr">07810822068</span>
-                </a>
-
-                <!-- Call -->
-                <a href="tel:07905861017" class="glass-card p-6 rounded-3xl border border-gold/20 hover:border-gold/60 text-center transition-all duration-300 transform hover:-translate-y-2 group">
-                    <div class="w-16 h-16 mx-auto rounded-2xl bg-gold-600 flex items-center justify-center text-black text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                        <i class="fa-solid fa-phone"></i>
-                    </div>
-                    <h4 class="text-lg font-bold text-white mb-1">اتصال مباشر</h4>
-                    <span class="text-sm text-gold-400 font-medium" dir="ltr">07905861017</span>
-                </a>
-            </div>
+    <!-- ===================================================================
+         Services Section (All Services from law_hamorape + 3D Tilt Cards)
+         =================================================================== -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">خدمات النظام المتكاملة</span>
+          <h2 class="section-title">كل ما يحتاجه المحامي الناجح في منصة واحدة</h2>
+          <p class="section-desc">
+            جميع الأدوات التي يعتمد عليها مكتب المحاماة الحديث في العراق، مصممة بواجهة فاخرة وسريعة الاستجابة لتعمل بسلاسة على الهاتف والحاسوب.
+          </p>
         </div>
+
+        <div class="services-grid">
+          <!-- 1 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="clients">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+              </svg>
+            </span>
+            <h3>نظام فولدرات الموكلين الشامل</h3>
+            <p>ملف مستقل لكل موكل يضم صورته الشخصية، بياناته الكاملة، وقضاياه المتعددة مع أقسام لمذكرات الدعاوى والقرارات وعقود الأتعاب.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 2 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="media">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <path d="M12 18v-6"/>
+                <path d="m9 15 3-3 3 3"/>
+              </svg>
+            </span>
+            <h3>أرشيف مرفقات متعدد الوسائط</h3>
+            <p>رفع ملفات PDF، المستندات الرسمية، الصور، والتسجيلات الصوتية للجلسات أو أقوال الموكلين داخل فولدر الموكل بأمان وسهولة.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 3 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="cases">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="7" rx="2"/>
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+              </svg>
+            </span>
+            <h3>قضاياي ومتابعة الجلسات</h3>
+            <p>تتبع منظم لكل دعوى ومراحلها القضائية ومواعيد المرافعات واللوائح مع تنبيهات وإشعارات تساعدك على عدم تفويت أي موعد.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 4 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="ai">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+              </svg>
+            </span>
+            <h3>التحليل القضائي بالذكاء الاصطناعي</h3>
+            <p>قراءة تلقائية لوقائع الدعوى لتقديم تقدير للحكم البدائي، التكييف القانوني، ونقاط القوة والضعف والنصائح الدفاعية بدقة.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 5 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="contracts">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <path d="M14 2v6h6"/>
+                <path d="M8 13h8"/>
+                <path d="M8 17h5"/>
+              </svg>
+            </span>
+            <h3>مكتبة العقود القانونية العراقية</h3>
+            <p>نماذج عقود جاهزة للطباعة والتعديل تشمل عقود الأتعاب، البيع والشراء، الإيجار، الزواج، والأحوال الشخصية وفق القانون العراقي.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 6 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="laws">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/>
+                <path d="M5 21V10"/>
+                <path d="M9 21V10"/>
+                <path d="M15 21V10"/>
+                <path d="M19 21V10"/>
+                <path d="M2 10 12 3l10 7"/>
+              </svg>
+            </span>
+            <h3>متن القانون العراقي الرقمي</h3>
+            <p>مرجع سريع وشامل لأهم نصوص القوانين والتشريعات العراقية النافذة والمحدثة للاستناد إليها أثناء إعداد المذكرات واللوائح.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 7 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="search">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+            </span>
+            <h3>البحث الذكي والإحصائيات</h3>
+            <p>بحث متقدم وفوري داخل ملفات الموكلين والقضايا والنصوص القانونية، إلى جانب مؤشرات وإحصائيات واضحة لمتابعة أداء المكتب.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+
+          <!-- 8 -->
+          <button type="button" class="service-card reveal-on-scroll" data-tilt-card data-open-service="admin">
+            <span class="service-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <h3>لوحة إدارة حسابات المحامين (Admin)</h3>
+            <p>نظام إدارة مركزي يتيح توليد روابط وحسابات خاصة لكل محامٍ مع اسم مستخدم وكلمة مرور وتفعيل أو تعطيل الحسابات بضغطة زر.</p>
+            <span class="service-card-footer">
+              <span>تفاصيل الخدمة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </span>
+          </button>
+        </div>
+
+        <div class="platform-strip reveal-on-scroll">
+          <div class="platform-strip-text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <div>
+              <strong>واجهة عصرية فائقة السرعة</strong>
+              <span>متوافقة كلياً مع الأجهزة الذكية والحاسوب لتجربة عمل يومية مريحة واحترافية</span>
+            </div>
+          </div>
+          <div class="platform-badges">
+            <span class="platform-chip">هاتف</span>
+            <span class="platform-chip">جهاز لوحي</span>
+            <span class="platform-chip">كمبيوتر</span>
+            <span class="platform-chip">إشعارات وتنبيهات</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-black border-t border-gold/20 py-12 text-center text-sm text-gray-400">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-            <div class="flex items-center justify-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center text-black font-bold">
-                    <i class="fa-solid fa-landmark"></i>
+    <!-- ===================================================================
+         AI Analyzer Spotlight + Carved Stele of Hammurabi
+         =================================================================== -->
+    <section id="ai-analyzer" class="ai-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">تقنية الذكاء الاصطناعي القانوني</span>
+          <h2 class="section-title">تحليل القضية بالذكاء الاصطناعي بنقرة واحدة</h2>
+          <p class="section-desc">
+            داخل فولدر كل موكل، وعند فتح تفاصيل الدعوى، يمنحك زر «تحليل الذكاء الاصطناعي» قراءة شاملة للوقائع والتكييف القانوني والحكم المتوقع.
+          </p>
+        </div>
+
+        <div class="ai-layout">
+          <div class="stele-stage reveal-on-scroll">
+            <div class="stele-frame" id="steleFrame">
+              <img src="assets/stele-art.jpg" alt="مسلة حمورابي المنحوتة من البازلت الأسود بلمسة إضاءة دافئة" decoding="async">
+              <div class="stele-caption">
+                <div>
+                  <strong>إرث العدالة البابلية</strong>
+                  <span>برؤية رقمية وذكاء اصطناعي حديث</span>
                 </div>
-                <span class="text-lg font-black tracking-wider gold-gradient-text">نظام حمورابي القانوني</span>
+              </div>
             </div>
-            <p class="text-gray-400 font-medium">
-                جميع الحقوق محفوظه لدى عبدالله مصطفى &copy; 2026
+          </div>
+
+          <div class="ai-panel reveal-on-scroll">
+            <div class="ai-case-head">
+              <div class="ai-case-meta">
+                <strong id="aiCaseNumber">القضية رقم: 402/ب/2026</strong>
+                <span>اختر نموذج دعوى لاستعراض طريقة عمل التحليل</span>
+              </div>
+              <span class="ai-status-note" id="aiCaseBadge">نموذج من الموقع الرسمي</span>
+            </div>
+
+            <div class="ai-case-tabs" id="aiCaseTabs" role="group" aria-label="نماذج القضايا"></div>
+
+            <p class="ai-summary" id="aiCaseSummary"></p>
+
+            <div class="ai-results" id="aiResults">
+              <div class="ai-result-item">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/></svg>
+                  التكييف القانوني المقترح
+                </h4>
+                <p id="aiLegalClass"></p>
+              </div>
+
+              <div class="ai-result-item">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M4 7h16"/><path d="m6 7-3 7h6l-3-7Z"/><path d="m18 7-3 7h6l-3-7Z"/></svg>
+                  الحكم البدائي المتوقع
+                </h4>
+                <p id="aiJudgment"></p>
+                <div class="ai-meter">
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">مؤشر قوة الموقف</span>
+                  <div class="ai-meter-track">
+                    <div class="ai-meter-fill" id="aiStrengthFill" style="inline-size: 88%;"></div>
+                  </div>
+                  <strong id="aiStrengthText" style="font-size: 0.84rem; color: var(--accent-ivory);">88%</strong>
+                </div>
+              </div>
+
+              <div class="ai-result-item">
+                <h4>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  نصيحة قانونية
+                </h4>
+                <p id="aiAdvice"></p>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; margin-block-start: 1.25rem;">
+              <button type="button" id="runAiBtn" class="btn btn-primary btn-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                </svg>
+                إعادة تشغيل التحليل الذكي
+              </button>
+              <span class="ai-disclaimer">* نماذج توضيحية لمحاكاة مخرجات المساعد الذكي داخل المنصة.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Legal Library & Contracts Explorer
+         =================================================================== -->
+    <section id="library" class="library-section">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">مكتبة متكاملة</span>
+          <h2 class="section-title">عقود جاهزة وتشريعات عراقية بمتناول يدك</h2>
+          <p class="section-desc">
+            وفر وقتك في صياغة العقود واستشر نصوص القانون العراقي فوراً من داخل المنصة لتحقيق أعلى درجات الدقة والكفاءة المهنية.
+          </p>
+        </div>
+
+        <div class="library-controls reveal-on-scroll">
+          <div class="library-tabs" role="group" aria-label="تصفية المكتبة القانونية">
+            <button type="button" class="tab-pill is-active" data-library-filter="all">الكل</button>
+            <button type="button" class="tab-pill" data-library-filter="contracts">نماذج العقود</button>
+            <button type="button" class="tab-pill" data-library-filter="laws">التشريعات العراقية</button>
+          </div>
+
+          <label class="search-pill">
+            <span class="sr-only">ابحث في المكتبة القانونية</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="librarySearch" placeholder="ابحث عن عقد أو قانون...">
+          </label>
+        </div>
+
+        <div class="library-grid reveal-on-scroll" id="libraryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         Admin Management Interactive Preview
+         =================================================================== -->
+    <section id="admin">
+      <div class="container">
+        <div class="admin-grid">
+          <div class="reveal-on-scroll">
+            <span class="section-kicker">تحكم مركزي للمكاتب</span>
+            <h2 class="section-title" style="text-align: start;">لوحة إدارة حسابات المحامين (Admin)</h2>
+            <p class="section-desc" style="text-align: start;">
+              أدر فريق مكتبك أو حسابات المشتركين بسهولة واحترافية عبر لوحة تحكم مركزية تضمن الأمان الكامل والوصول المخصص لكل محامٍ.
             </p>
+            <ul class="admin-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>توليد اسم مستخدم وكلمة مرور ورابط مخصص لكل محامٍ.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>تفعيل أو تعطيل الحسابات فورياً بضغطة زر واحدة.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>عزل تام بين ملفات الموكلين والقضايا لكل حساب مستقل.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="admin-console reveal-on-scroll">
+            <div class="admin-console-top">
+              <div>
+                <strong>إدارة حسابات المحامين</strong>
+                <div class="admin-demo-label">معاينة تفاعلية ببيانات تجريبية</div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="addDemoLawyerBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                توليد حساب جديد
+              </button>
+            </div>
+            <div class="admin-rows" id="adminRows"></div>
+          </div>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- Script for Mobile Menu Toggle -->
-    <script>
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
+    <!-- ===================================================================
+         Contact Channels Section (Exact Official Links from law_hamorape)
+         =================================================================== -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <span class="section-kicker">تواصل معنا</span>
+          <h2 class="section-title">احصل على النظام الآن أو استفسر عن الخدمات</h2>
+          <p class="section-desc">
+            نحن هنا للإجابة عن كافة استفساراتكم وتزويدكم بنسختكم الخاصة من نظام حمورابي القانوني الذكي.
+          </p>
+        </div>
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
+        <div class="contact-grid">
+          <!-- Instagram -->
+          <div class="contact-card reveal-on-scroll" data-tilt-card>
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+            </div>
+            <h3>إنستغرام</h3>
+            <span class="contact-handle" dir="ltr">@law_hamorape</span>
+            <div class="contact-card-actions">
+              <a href="https://instagram.com/law_hamorape" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex: 1;">
+                فتح الحساب
+              </a>
+            </div>
+          </div>
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    mobileMenu.classList.add('hidden');
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+          <!-- Telegram -->
+          <div class="contact-card reveal-on-scroll" data-tilt-card>
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+                <path d="M22 2 11 13"/>
+              </svg>
+            </div>
+            <h3>تلجرام</h3>
+            <span class="contact-handle" dir="ltr">@np6_o</span>
+            <div class="contact-card-actions">
+              <a href="https://t.me/np6_o" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex: 1;">
+                مراسلة تلجرام
+              </a>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="contact-card reveal-on-scroll" data-tilt-card>
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+              </svg>
+            </div>
+            <h3>واتساب</h3>
+            <span class="contact-handle" dir="ltr">07810822068</span>
+            <div class="contact-card-actions">
+              <a href="https://wa.me/9647810822068" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex: 1;">
+                فتح واتساب
+              </a>
+              <button type="button" class="btn btn-glass btn-sm" data-copy="07810822068" aria-label="نسخ رقم الواتساب">
+                نسخ
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Call -->
+          <div class="contact-card reveal-on-scroll" data-tilt-card>
+            <div class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <h3>اتصال مباشر</h3>
+            <span class="contact-handle" dir="ltr">07905861017</span>
+            <div class="contact-card-actions">
+              <a href="tel:07905861017" class="btn btn-primary btn-sm" style="flex: 1;">
+                اتصال الآن
+              </a>
+              <button type="button" class="btn btn-glass btn-sm" data-copy="07905861017" aria-label="نسخ رقم الاتصال المباشر">
+                نسخ
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       Footer
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-link" style="padding: 0;">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/>
+            <path d="M7 21h10"/>
+            <path d="M4 7h16"/>
+            <path d="m6 7-3 7h6l-3-7Z"/>
+            <path d="m18 7-3 7h6l-3-7Z"/>
+          </svg>
+        </span>
+        <span class="brand-text" style="text-align: start;">
+          <span class="brand-name">نظام حمورابي القانوني</span>
+          <span class="brand-sub">النظام القانوني الذكي</span>
+        </span>
+      </div>
+
+      <nav class="footer-links" aria-label="روابط التذييل">
+        <a href="#services">الخدمات</a>
+        <a href="#ai-analyzer">الذكاء الاصطناعي</a>
+        <a href="#library">العقود والتشريعات</a>
+        <a href="#admin">لوحة الإدارة</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+
+      <p class="footer-copy">جميع الحقوق محفوظة لدى عبدالله مصطفى © 2026</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Mobile Floating Bottom Pill Dock (Matching Visual Identity)
+       ===================================================================== -->
+  <nav class="mobile-bottom-dock" aria-label="التنقل السريع للجوال">
+    <a href="#home" class="is-active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      </svg>
+      الرئيسية
+    </a>
+    <a href="#services">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="7" height="7" x="3" y="3" rx="1"/>
+        <rect width="7" height="7" x="14" y="3" rx="1"/>
+        <rect width="7" height="7" x="14" y="14" rx="1"/>
+        <rect width="7" height="7" x="3" y="14" rx="1"/>
+      </svg>
+      الخدمات
+    </a>
+    <a href="#ai-analyzer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+      </svg>
+      الذكاء
+    </a>
+    <a href="#contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+      </svg>
+      تواصل
+    </a>
+  </nav>
+
+  <!-- =====================================================================
+       Native Modal Dialog (Light dismiss, top-layer animated)
+       ===================================================================== -->
+  <dialog id="detailDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-body">
+      <div class="dialog-header">
+        <div>
+          <span class="dialog-kicker" id="dialogKicker"></span>
+          <h1 class="dialog-title" id="dialogTitle"></h1>
+        </div>
+        <button type="button" class="dialog-close" data-dialog-close aria-label="إغلاق النافذة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="inline-size: 18px; block-size: 18px;" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="dialog-text" id="dialogText"></p>
+      <ul class="dialog-list" id="dialogList"></ul>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-glass btn-sm" data-dialog-close>إغلاق</button>
+        <a href="#contact" class="btn btn-primary btn-sm" id="dialogCta">اطلب نسختك الآن</a>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
